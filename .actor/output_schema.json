@@ -1,0 +1,27 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Accessibility Regression Monitor output",
+    "properties": {
+        "report": {
+            "type": "string",
+            "title": "HTML accessibility report",
+            "description": "Client-ready report: score, what changed since the last run, and issues ranked by priority.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT"
+        },
+        "pages": {
+            "type": "string",
+            "title": "Pages (score and issue counts per page)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "issues": {
+            "type": "string",
+            "title": "All issues, grouped across pages (JSON)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/ISSUES"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Summary: site score, new and fixed issues, CI result (JSON)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

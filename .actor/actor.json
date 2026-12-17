@@ -2,13 +2,14 @@
     "actorSpecification": 1,
     "name": "accessibility-regression-monitor",
     "title": "Accessibility Regression Monitor: WCAG 2.2, EAA & ADA",
-    "description": "Crawl your whole website, audit every page with axe-core, group site-wide template issues into single fixes, and see what got better or worse since the last run. Client-ready HTML report and CI pass/fail.",
+    "description": "Accessibility checker for your whole website. Finds WCAG 2.2, EAA and ADA issues with axe-core, groups site-wide problems into single fixes, and tracks what got better or worse since the last run. Client-ready HTML report and CI pass/fail.",
     "version": "1.0",
     "buildTag": "latest",
     "meta": {
         "templateId": "ts-crawlee-playwright-chrome"
     },
     "input": "./input_schema.json",
+    "output": "./output_schema.json",
     "storages": {
         "dataset": "./dataset_schema.json"
     },

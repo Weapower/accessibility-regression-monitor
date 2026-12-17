@@ -2,7 +2,7 @@
 
 **Find the accessibility barriers on your whole website, fix the ones that matter first, and get told the moment a deploy breaks something.**
 
-[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-97d700?style=for-the-badge)](https://apify.com/B.Bouhacina/accessibility-regression-monitor?fpr=i6ouv)
+[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-97d700?style=for-the-badge)](https://apify.com/b.bouhacina/accessibility-regression-monitor?fpr=i6ouv)
 
 Over a billion people live with a disability. When a site has images without descriptions, forms without labels or text too faint to read, many of them can't buy, book, apply or sign up. In the EU, the **European Accessibility Act** has applied to many online businesses since June 2025, and in the US accessibility lawsuits under the ADA are common.
 
@@ -24,7 +24,7 @@ Most accessibility scanners hand you a list of 2,000 violations and leave you th
 
 ## How to use it
 
-1. Open the Actor on [Apify](https://apify.com/B.Bouhacina/accessibility-regression-monitor?fpr=i6ouv) and click **Try for free**.
+1. Open the Actor on [Apify](https://apify.com/b.bouhacina/accessibility-regression-monitor?fpr=i6ouv) and click **Try for free**.
 2. Enter your homepage URL and how many pages to audit.
 3. Click **Start**. A 25-page audit usually takes a minute or two.
 4. Open the **REPORT** record in the run's storage (the link is also in the run log and in `SUMMARY.reportUrl`).
@@ -58,7 +58,7 @@ jobs:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           SITE_URL: ${{ github.event.deployment_status.environment_url }}
         run: |
-          RUN=$(curl -sf -X POST "https://api.apify.com/v2/acts/B.Bouhacina~accessibility-regression-monitor/runs?token=$APIFY_TOKEN" \
+          RUN=$(curl -sf -X POST "https://api.apify.com/v2/acts/b.bouhacina~accessibility-regression-monitor/runs?token=$APIFY_TOKEN" \
             -H 'Content-Type: application/json' \
             -d "{\"startUrls\":[{\"url\":\"$SITE_URL\"}],\"maxPages\":30,\"monitorId\":\"production\",\"failOn\":\"new-critical\"}")
           RUN_ID=$(echo "$RUN" | jq -r .data.id)

@@ -6,7 +6,7 @@
  * runtime with the PROMO_URL / REPO_URL environment variables.
  */
 export const PROMO_URL =
-    process.env.PROMO_URL ?? 'https://apify.com/B.Bouhacina/accessibility-regression-monitor?fpr=i6ouv';
+    process.env.PROMO_URL ?? 'https://apify.com/b.bouhacina/accessibility-regression-monitor?fpr=i6ouv';
 
 export const REPO_URL = process.env.REPO_URL ?? 'https://github.com/Weapower/accessibility-regression-monitor';
 

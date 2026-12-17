@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Pages",
+            "transformation": {
+                "fields": ["url", "title", "score", "grade", "counts.critical", "counts.serious", "counts.moderate", "counts.minor", "auditedAt"],
+                "flatten": ["counts"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "Page", "format": "link" },
+                    "title": { "label": "Title", "format": "text" },
+                    "score": { "label": "Score", "format": "number" },
+                    "grade": { "label": "Grade", "format": "text" },
+                    "counts.critical": { "label": "Critical", "format": "number" },
+                    "counts.serious": { "label": "Serious", "format": "number" },
+                    "counts.moderate": { "label": "Moderate", "format": "number" },
+                    "counts.minor": { "label": "Minor", "format": "number" },
+                    "auditedAt": { "label": "Audited", "format": "date" }
+                }
+            }
+        }
+    }
+}

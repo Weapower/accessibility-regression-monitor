@@ -1,0 +1,42 @@
+{
+    "name": "accessibility-regression-monitor",
+    "version": "1.0.0",
+    "description": "Crawl a website, audit every page for WCAG 2.2 / EAA / ADA issues with axe-core, group site-wide template issues, and track what got better or worse between runs.",
+    "type": "module",
+    "license": "MIT",
+    "main": "dist/main.js",
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "start": "npm run start:dev",
+        "start:prod": "node dist/main.js",
+        "start:dev": "tsx src/main.ts",
+        "build": "tsc",
+        "test": "npm run build && node --test dist/test/*.test.js"
+    },
+    "keywords": [
+        "accessibility",
+        "a11y",
+        "wcag",
+        "wcag-2.2",
+        "european-accessibility-act",
+        "ada",
+        "axe-core",
+        "apify",
+        "crawler",
+        "monitoring"
+    ],
+    "dependencies": {
+        "@axe-core/playwright": "^4.10.0",
+        "apify": "^3.8.0",
+        "axe-core": "^4.10.0",
+        "crawlee": "^3.18.0",
+        "playwright": "*"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "tsx": "^4.19.0",
+        "typescript": "^5.6.0"
+    }
+}

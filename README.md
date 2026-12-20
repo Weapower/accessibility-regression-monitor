@@ -108,6 +108,31 @@ Example `SUMMARY`:
 }
 ```
 
+## Output format (for developers and AI agents)
+
+Every dataset item is one audited page:
+
+```json
+{
+  "url": "https://www.w3.org/WAI/demos/bad/before/survey.html",
+  "title": "Welcome to CityLights! [Inaccessible Survey Page]",
+  "score": 30,
+  "grade": "F",
+  "counts": { "critical": 3, "serious": 2, "moderate": 2, "minor": 0 },
+  "violations": [
+    { "ruleId": "label", "impact": "critical", "help": "Form elements must have labels", "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label", "wcag": ["4.1.2"], "elements": 11 }
+  ],
+  "auditedAt": "2026-12-17T19:22:41.000Z"
+}
+```
+
+- `counts` = number of failing rules on the page by severity; `violations[].elements` = failing elements for that rule.
+- **`ISSUES`** (key-value store) = every distinct issue across the site, sorted by `priority`: `{ id, ruleId, impact, help, description, helpUrl, wcag, whoIsAffected, selector, fixSummary, exampleHtml, pages, pageCount, elementCount, siteWide, priority }`. The `id` stays the same between runs, so you can track an issue over time.
+- **`SUMMARY`** = one object for dashboards and CI: `siteScore`, `scoreChange`, `issuesByImpact`, `newIssues`, `fixedIssues` and `gate: { failed, reason }`.
+- When the CI gate fails, the run ends with status **FAILED** and its status message starts with `Accessibility check failed:`.
+
+Full reference with every field, example records and API calls: [docs/OUTPUT_FORMAT.md](https://github.com/Weapower/accessibility-regression-monitor/blob/main/docs/OUTPUT_FORMAT.md)
+
 ## How the score works
 
 Each page starts at 100. Every failing rule adds a penalty by impact (critical 10, serious 6, moderate 3, minor 1), and the score is `100 × e^(−penalty / 40)`. One critical issue gives 78, and a page never drops below 0. The site score is the average across pages. Grades: A ≥ 90, B ≥ 75, C ≥ 60, D ≥ 40, F below.

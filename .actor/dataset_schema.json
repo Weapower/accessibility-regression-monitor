@@ -1,25 +1,142 @@
 {
     "actorSpecification": 1,
-    "fields": {},
+    "fields": {
+        "type": "object",
+        "properties": {
+            "url": {
+                "type": "string",
+                "description": "Audited page URL"
+            },
+            "title": {
+                "type": "string",
+                "description": "Page title"
+            },
+            "score": {
+                "type": "integer",
+                "description": "Page accessibility score, 0-100 (100 = no automatically detected issues)"
+            },
+            "grade": {
+                "type": "string",
+                "description": "A (90+), B (75+), C (60+), D (40+) or F"
+            },
+            "counts": {
+                "type": "object",
+                "description": "Number of failing rules on this page by severity",
+                "properties": {
+                    "critical": {
+                        "type": "integer"
+                    },
+                    "serious": {
+                        "type": "integer"
+                    },
+                    "moderate": {
+                        "type": "integer"
+                    },
+                    "minor": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "violations": {
+                "type": "array",
+                "description": "Failing axe-core rules on this page",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "ruleId": {
+                            "type": "string",
+                            "description": "axe-core rule ID, e.g. image-alt"
+                        },
+                        "impact": {
+                            "type": "string",
+                            "description": "critical, serious, moderate or minor"
+                        },
+                        "help": {
+                            "type": "string",
+                            "description": "Plain-language summary of the problem"
+                        },
+                        "helpUrl": {
+                            "type": "string",
+                            "description": "Guidance on how to fix it"
+                        },
+                        "wcag": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "description": "WCAG success criteria, e.g. 1.1.1 (empty for best-practice rules)"
+                        },
+                        "elements": {
+                            "type": "integer",
+                            "description": "Number of failing elements on this page"
+                        }
+                    }
+                }
+            },
+            "auditedAt": {
+                "type": "string",
+                "description": "ISO date and time of the audit"
+            }
+        }
+    },
     "views": {
         "overview": {
             "title": "Pages",
             "transformation": {
-                "fields": ["url", "title", "score", "grade", "counts.critical", "counts.serious", "counts.moderate", "counts.minor", "auditedAt"],
-                "flatten": ["counts"]
+                "fields": [
+                    "url",
+                    "title",
+                    "score",
+                    "grade",
+                    "counts.critical",
+                    "counts.serious",
+                    "counts.moderate",
+                    "counts.minor",
+                    "auditedAt"
+                ],
+                "flatten": [
+                    "counts"
+                ]
             },
             "display": {
                 "component": "table",
                 "properties": {
-                    "url": { "label": "Page", "format": "link" },
-                    "title": { "label": "Title", "format": "text" },
-                    "score": { "label": "Score", "format": "number" },
-                    "grade": { "label": "Grade", "format": "text" },
-                    "counts.critical": { "label": "Critical", "format": "number" },
-                    "counts.serious": { "label": "Serious", "format": "number" },
-                    "counts.moderate": { "label": "Moderate", "format": "number" },
-                    "counts.minor": { "label": "Minor", "format": "number" },
-                    "auditedAt": { "label": "Audited", "format": "date" }
+                    "url": {
+                        "label": "Page",
+                        "format": "link"
+                    },
+                    "title": {
+                        "label": "Title",
+                        "format": "text"
+                    },
+                    "score": {
+                        "label": "Score",
+                        "format": "number"
+                    },
+                    "grade": {
+                        "label": "Grade",
+                        "format": "text"
+                    },
+                    "counts.critical": {
+                        "label": "Critical",
+                        "format": "number"
+                    },
+                    "counts.serious": {
+                        "label": "Serious",
+                        "format": "number"
+                    },
+                    "counts.moderate": {
+                        "label": "Moderate",
+                        "format": "number"
+                    },
+                    "counts.minor": {
+                        "label": "Minor",
+                        "format": "number"
+                    },
+                    "auditedAt": {
+                        "label": "Audited",
+                        "format": "date"
+                    }
                 }
             }
         }

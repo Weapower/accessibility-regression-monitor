@@ -59,3 +59,15 @@ test('diff finds new and fixed issues, ignores pages not re-checked', () => {
     assert.equal(gateFailure('new-critical', 0, diff, issues, b.siteScore()), null);
     assert.match(gateFailure('none', 95, diff, issues, b.siteScore()) ?? '', /below the minimum/);
 });
+
+test('www and non-www count as the same site, other subdomains do not', async () => {
+    const { isSameSite, siteHost, pageKey } = await import('../audit.js');
+    const allowed = new Set([siteHost('elbdev.de')]);
+    assert.equal(isSameSite('https://www.elbdev.de/projects', allowed), true);
+    assert.equal(isSameSite('https://elbdev.de/blog', allowed), true);
+    assert.equal(isSameSite('https://shop.elbdev.de/', allowed), false);
+    assert.equal(isSameSite('https://other.com/', allowed), false);
+    assert.equal(isSameSite('mailto:team@elbdev.de', allowed), false);
+    assert.equal(pageKey('https://www.elbdev.de/projects/'), pageKey('https://elbdev.de/projects#top'));
+    assert.notEqual(pageKey('https://elbdev.de/a'), pageKey('https://elbdev.de/b'));
+});

@@ -341,3 +341,29 @@ export function gateFailure(failOn: FailOn, minScore: number, diff: Diff, issues
     }
     return reasons.length ? reasons.join('; ') : null;
 }
+
+/** Host without a leading "www.", so www.example.com and example.com count as the same site. */
+export function siteHost(host: string): string {
+    return host.toLowerCase().replace(/^www\./, '');
+}
+
+/** True when the URL is on one of the allowed sites (www and non-www are the same site; other subdomains are not). */
+export function isSameSite(url: string, allowedSites: Set<string>): boolean {
+    try {
+        const u = new URL(url);
+        return (u.protocol === 'http:' || u.protocol === 'https:') && allowedSites.has(siteHost(u.hostname));
+    } catch {
+        return false;
+    }
+}
+
+/** Key used to avoid auditing the same page twice under www and non-www addresses. */
+export function pageKey(url: string): string {
+    try {
+        const u = new URL(url);
+        u.hash = '';
+        return `${siteHost(u.hostname)}${u.pathname.replace(/\/+$/, '') || '/'}${u.search}`;
+    } catch {
+        return url;
+    }
+}

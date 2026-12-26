@@ -3,6 +3,9 @@ import { PlaywrightCrawler } from 'crawlee';
 import AxeBuilder from '@axe-core/playwright';
 
 import {
+    isSameSite,
+    pageKey,
+    siteHost,
     IssueCollector,
     buildBaseline,
     diffAgainst,
@@ -56,6 +59,8 @@ const tags = tagsForStandard(standard, input.includeBestPractices ?? false);
 const failOn: FailOn = input.failOn ?? 'none';
 const minScore = input.minScore ?? 0;
 const firstHost = new URL(startUrls[0].url).hostname;
+// www.example.com and example.com are treated as the same site (a start URL often redirects to the other one).
+const allowedSites = new Set(startUrls.map((s) => siteHost(new URL(s.url).hostname)));
 const monitorId = (input.monitorId?.trim() || firstHost).replace(/[^a-zA-Z0-9_.-]/g, '-').slice(0, 200);
 
 const proxyConfiguration = input.proxyConfiguration
@@ -86,8 +91,10 @@ const crawler: PlaywrightCrawler = new PlaywrightCrawler({
             return;
         }
         const url = page.url();
-        if (audited.has(url)) return; // redirect landed on an already audited page
-        audited.add(url);
+        const key = pageKey(url);
+        if (audited.has(key)) return; // redirect (or www/non-www twin) landed on an already audited page
+        audited.add(key);
+        allowedSites.add(siteHost(new URL(url).hostname)); // follow links on the host the site actually lands on
 
         // Give client-side apps a moment to render, without hanging on long-polling pages.
         await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => undefined);
@@ -111,9 +118,10 @@ const crawler: PlaywrightCrawler = new PlaywrightCrawler({
         }
 
         await enqueueLinks({
-            strategy: 'same-hostname',
+            strategy: 'all',
             globs: input.includeGlobs?.length ? input.includeGlobs : undefined,
             exclude: [...FILE_EXTENSIONS_EXCLUDE, ...(input.excludeGlobs ?? [])],
+            transformRequestFunction: (req) => (isSameSite(req.url, allowedSites) ? req : false),
         });
     },
     failedRequestHandler({ request }, error) {

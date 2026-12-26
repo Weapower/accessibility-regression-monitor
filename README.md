@@ -75,7 +75,7 @@ jobs:
 
 | Field | Default | What it does |
 |---|---|---|
-| `startUrls` | (required) | Where to start crawling. Links on the same hostname are followed. |
+| `startUrls` | (required) | Where to start crawling. Links on the same site are followed (www and non-www count as one site). |
 | `maxPages` | 25 | Pages to audit per run. |
 | `standard` | `wcag22aa` | `wcag22aa`, `wcag21aa` (EAA / EN 301 549), `wcag2aa` (ADA / Section 508), `wcag2a`. |
 | `includeBestPractices` | false | Also run axe-core best-practice rules. |

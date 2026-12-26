@@ -6,7 +6,7 @@
         "startUrls": {
             "title": "Website to audit",
             "type": "array",
-            "description": "One or more pages to start from. The crawler follows links on the same hostname.",
+            "description": "One or more pages to start from. The crawler follows links on the same site (www.example.com and example.com count as the same site; other subdomains are skipped).",
             "editor": "requestListSources",
             "prefill": [{ "url": "https://www.w3.org/WAI/demos/bad/before/home.html" }]
         },

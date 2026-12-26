@@ -26,7 +26,7 @@ Example values come from a real run on the W3C "Before and After" demo site (17 
 
 | Field | Type | Default | Limits / values | Meaning |
 |---|---|---|---|---|
-| `startUrls` | array of `{ "url": string }` | (required) | | Where crawling starts. Links on the same hostname are followed. |
+| `startUrls` | array of `{ "url": string }` | (required) | | Where crawling starts. Links on the same site are followed (www and non-www count as one site). |
 | `maxPages` | integer | 25 | 1–5000 | Pages audited per run. |
 | `standard` | string | `wcag22aa` | `wcag22aa`, `wcag21aa` (EAA / EN 301 549), `wcag2aa` (ADA / Section 508), `wcag2a` | WCAG rule set. |
 | `includeBestPractices` | boolean | false | | Also run axe-core best-practice rules. |

@@ -71,3 +71,13 @@ test('www and non-www count as the same site, other subdomains do not', async ()
     assert.equal(pageKey('https://www.elbdev.de/projects/'), pageKey('https://elbdev.de/projects#top'));
     assert.notEqual(pageKey('https://elbdev.de/a'), pageKey('https://elbdev.de/b'));
 });
+
+test('the WCAG tag filter is part of the axe options (best practices only when asked)', async () => {
+    const { axeRunOptions, tagsForStandard } = await import('../audit.js');
+    const opts = axeRunOptions(tagsForStandard('wcag22aa', false));
+    assert.equal(opts.ancestry, true);
+    assert.equal(opts.runOnly.type, 'tag');
+    assert.ok(opts.runOnly.values.includes('wcag22aa'));
+    assert.ok(!opts.runOnly.values.includes('best-practice'));
+    assert.ok(axeRunOptions(tagsForStandard('wcag22aa', true)).runOnly.values.includes('best-practice'));
+});

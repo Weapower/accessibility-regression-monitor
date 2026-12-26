@@ -3,6 +3,7 @@ import { PlaywrightCrawler } from 'crawlee';
 import AxeBuilder from '@axe-core/playwright';
 
 import {
+    axeRunOptions,
     isSameSite,
     pageKey,
     siteHost,
@@ -100,7 +101,7 @@ const crawler: PlaywrightCrawler = new PlaywrightCrawler({
         await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => undefined);
 
         const title = await page.title().catch(() => '');
-        const results = await new AxeBuilder({ page }).withTags(tags).options({ ancestry: true }).analyze();
+        const results = await new AxeBuilder({ page }).options(axeRunOptions(tags)).analyze();
         const pageResult = collector.addPage(url, title, results.violations);
         await Actor.pushData(pageResult);
         log.info(`[${collector.pages.length}/${maxPages}] ${pageResult.score} (${pageResult.grade}) ${url}`);

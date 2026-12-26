@@ -367,3 +367,12 @@ export function pageKey(url: string): string {
         return url;
     }
 }
+
+/**
+ * axe-core run options. The tag filter lives here, in one object, because AxeBuilder.options()
+ * replaces everything set before it: calling withTags() and then options() silently dropped the
+ * filter, so every rule ran (best practices included, whatever standard was chosen).
+ */
+export function axeRunOptions(tags: string[]): { ancestry: boolean; runOnly: { type: 'tag'; values: string[] } } {
+    return { ancestry: true, runOnly: { type: 'tag', values: [...tags] } };
+}

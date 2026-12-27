@@ -108,6 +108,24 @@ Example `SUMMARY`:
 }
 ```
 
+## Use it from Claude, ChatGPT or Cursor (MCP)
+
+You can run this Actor straight from your AI assistant through the official [Apify MCP server](https://mcp.apify.com/). The assistant starts the run, waits for it and reads the results for you.
+
+1. No Apify account yet? [Create one for free](https://apify.com/?fpr=i6ouv) first.
+2. Add this MCP server URL to your assistant (Claude: *Customize → Connectors → Add custom connector*; ChatGPT, Cursor and others: see the [setup page](https://mcp.apify.com/?tools=actors,docs,b.bouhacina/accessibility-regression-monitor)):
+
+   ```text
+   https://mcp.apify.com/?tools=actors,docs,b.bouhacina/accessibility-regression-monitor
+   ```
+
+3. Sign in with your Apify account when asked, then just ask, for example:
+
+- *"Audit https://example.com for WCAG 2.2 AA and list the fixes that repair every page at once"*
+- *"Check my client's shop https://shop.example.com (50 pages) and summarise the critical and serious issues"*
+
+Runs use your own Apify account and are billed like any other run of this Actor.
+
 ## Output format (for developers and AI agents)
 
 Every dataset item is one audited page:
